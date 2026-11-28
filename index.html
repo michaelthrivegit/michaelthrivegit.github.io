@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Thrive on YouTube</title>
+<meta name="robots" content="noindex">
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:#f7f6f3;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#0d0d0f;text-align:center}
+  h1{font-size:34px;letter-spacing:-1.5px;margin:0 0 8px}
+  h1 span{color:#ff7a00}
+  p{color:#5f5f64;margin:0 0 28px;font-size:16px}
+  a.btn{display:inline-block;background:#ff7a00;color:#fff;text-decoration:none;font-weight:700;
+        padding:16px 30px;border-radius:14px;font-size:18px}
+</style>
+</head>
+<body>
+<main>
+  <h1>opening youtube<span>.</span></h1>
+  <p>if nothing happens, tap the button.</p>
+  <a class="btn" id="go" href="https://www.youtube.com/@michaelthrive?sub_confirmation=1">open in youtube</a>
+</main>
+<script>
+  // Change only this line if the channel handle ever changes.
+  var HANDLE = "michaelthrive";
+
+  var web = "https://www.youtube.com/@" + HANDLE + "?sub_confirmation=1";
+  var ua = navigator.userAgent || "";
+  var app;
+  if (/android/i.test(ua)) {
+    app = "intent://www.youtube.com/@" + HANDLE + "?sub_confirmation=1#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
+  } else if (/iphone|ipad|ipod/i.test(ua)) {
+    app = "youtube://www.youtube.com/@" + HANDLE + "?sub_confirmation=1";
+  }
+  document.getElementById("go").href = app || web;
+  if (app) {
+    window.location.href = app;
+    // no YouTube app (or it was blocked): fall back to the website
+    setTimeout(function () { if (!document.hidden) window.location.href = web; }, 1800);
+  } else {
+    window.location.href = web;
+  }
+</script>
+</body>
+</html>

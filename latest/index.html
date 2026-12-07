@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Thrive - new video</title>
+<meta name="robots" content="noindex">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;
+       background:#f7f6f3;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#0d0d0f;text-align:center}
+  main{max-width:420px;width:100%}
+  h1{font-size:38px;letter-spacing:-1.6px;margin:0 0 10px;line-height:1}
+  h1 span,.o{color:#ff7a00}
+  p{color:#5f5f64;margin:0 0 26px;font-size:17px;line-height:1.4}
+  a.btn{display:block;background:#ff7a00;color:#fff;text-decoration:none;font-weight:700;
+        padding:18px 20px;border-radius:16px;font-size:19px}
+  .help{display:none;margin-top:30px;background:#fff;border-radius:16px;padding:20px 18px;text-align:left;
+        box-shadow:0 6px 24px rgba(0,0,0,.08)}
+  .help b{display:block;font-size:17px;margin-bottom:10px}
+  .help ol{margin:0;padding-left:20px;font-size:16px;line-height:1.6;color:#333}
+  .dots{display:inline-block;background:#eee;border-radius:6px;padding:0 6px;font-weight:700}
+  .web{display:inline-block;margin-top:22px;color:#8a8a90;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>new video<span>.</span></h1>
+  <p>the full story, with the sources on screen.</p>
+  <a class="btn" id="go" href="#">open the youtube app</a>
+
+  <div class="help" id="help">
+    <b>app didn't open?</b>
+    <ol id="steps"></ol>
+  </div>
+
+  <a class="web" id="web" href="#">no app? open on the website</a>
+</main>
+<script>
+  // NEW VIDEO? Change only this line: the part after "v=" in the YouTube link.
+  var VIDEO = "LdkqI8xXp1I";
+
+  var web = "https://www.youtube.com/watch?v=" + VIDEO;
+  var ua = navigator.userAgent || "";
+  var android = /android/i.test(ua), ios = /iphone|ipad|ipod/i.test(ua);
+  var tiktok = /musical_ly|bytedance|tiktok/i.test(ua);
+  var insta = /instagram/i.test(ua);
+  var fb = /FBAN|FBAV|FB_IAB/i.test(ua);
+  var inApp = tiktok || insta || fb;
+
+  var app = android
+    ? "intent://www.youtube.com/watch?v=" + VIDEO + "#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=" + encodeURIComponent(web) + ";end"
+    : ios ? "youtube://www.youtube.com/watch?v=" + VIDEO : null;
+
+  document.getElementById("go").href = app || web;
+  document.getElementById("web").href = web;
+
+  if (!app) {                       // computer: just go to the video
+    window.location.replace(web);
+  } else {
+    window.location.href = app;     // try the app straight away
+    if (inApp) {
+      // Inside TikTok / Instagram / Facebook: never fall back to their browser (login wall).
+      // If we're still here, show how to get out to the phone's real browser.
+      setTimeout(function () {
+        if (document.hidden) return;
+        var where = ios ? "Safari" : "Chrome";
+        var steps = tiktok
+          ? ["tap <span class='dots'>•••</span> in the top right", "tap <b>Open in browser</b>", "the youtube app opens from there"]
+          : ["tap <span class='dots'>•••</span> in the top right", "tap <b>Open in external browser</b> (or <b>Open in " + where + "</b>)", "the youtube app opens from there"];
+        document.getElementById("steps").innerHTML = steps.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+        document.getElementById("help").style.display = "block";
+      }, 1200);
+    } else {
+      // Normal Safari / Chrome: if the app isn't installed, go to the website.
+      setTimeout(function () { if (!document.hidden) window.location.href = web; }, 2000);
+    }
+  }
+</script>
+</body>
+</html>
